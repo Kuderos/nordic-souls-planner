@@ -265,6 +265,159 @@ textarea.copybox { width: 100%; min-height: 160px; font-family: var(--mono); fon
 .mods a { color: var(--frost) }
 @media (prefers-reduced-motion: no-preference) { .card, .node circle.dot { transition: border-color .15s, fill .15s, stroke .15s } }
 </style>
+<!-- Theme for the stock Nordic Souls planner (build.js adds it when PLANNER_THEME points here). The KUD page does not use it.
+     The CSS goes after the template's own <style>; the part after HERO goes at the end of <header>. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap">
+<style>
+/* VOICE  a saga sheet carved at night: atmospheric frame, crisp readable working surface
+   IDEA   runestones under an aurora: every panel is a cut-cornered stone tablet, the header a fjord at night
+   PICTURE full-bleed aurora-over-fjord band behind the title; ember medallion for perk points; aurora sky in the trees
+   COLOUR fjord ink ground, glacier-teal aurora (support), ember (sharp accent for points and taken perks); snowfield by day
+   TYPE   Uncial Antiqua title, Barlow Condensed labels/headings, Barlow body, JetBrains Mono numbers, Noto Sans Runic glyphs
+   LAYOUT hero band, medallion overlapping its edge, pill toolbar; chamfered tablets; rune-marked skill groups */
+:root {
+  --ground: #eef3f2; --sheet: #fbfdfc; --ink: #10222b; --muted: #4d6470; --rule: #c9d7d6;
+  --frost: #0f766e; --frost-soft: #d5ece8; --star: #c2410c; --star-soft: #fbe4d6;
+  --blood: #a3243b; --blood-soft: #f6dde2; --warn: #b45309; --warn-soft: #fbead3;
+  --sky: #10222b; --sky-ink: #dcebe8; --sky-line: #35535d;
+  --aur1: #2dd4bf; --aur2: #7dd3fc; --aur3: #a78bfa;
+  --edge1: #b9cfcc; --edge2: #e3ecea; --band-top: #c9e3e6; --band-bot: #eef3f2;
+  --mtn1: #9db7bf; --mtn2: #6f8f9a; --mtn3: #36535d; --snow: #f4f9f9;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --rune: "Noto Sans Runic", "Segoe UI Historic", sans-serif;
+  --cut: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #08131a; --sheet: #0f1f28; --ink: #e6efec; --muted: #8fa7ad; --rule: #20363f;
+  --frost: #5eead4; --frost-soft: #123a3a; --star: #ff8f4a; --star-soft: #3a2014;
+  --blood: #fb7185; --blood-soft: #3b1720; --warn: #fbbf24; --warn-soft: #3a2b10;
+  --sky: #061017; --sky-ink: #d5e7e3; --sky-line: #24414b;
+  --edge1: #2b4b55; --edge2: #12262f; --band-top: #050d14; --band-bot: #08131a;
+  --mtn1: #12303a; --mtn2: #0c222b; --mtn3: #08151c; --snow: #a9c4c6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #08131a; --sheet: #0f1f28; --ink: #e6efec; --muted: #8fa7ad; --rule: #20363f;
+  --frost: #5eead4; --frost-soft: #123a3a; --star: #ff8f4a; --star-soft: #3a2014;
+  --blood: #fb7185; --blood-soft: #3b1720; --warn: #fbbf24; --warn-soft: #3a2b10;
+  --sky: #061017; --sky-ink: #d5e7e3; --sky-line: #24414b;
+  --edge1: #2b4b55; --edge2: #12262f; --band-top: #050d14; --band-bot: #08131a;
+  --mtn1: #12303a; --mtn2: #0c222b; --mtn3: #08151c; --snow: #a9c4c6; color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light }
+
+html { scroll-padding-top: 72px }
+body { overflow-x: clip; font-size: 16px; line-height: 1.5; padding-top: 0 }
+
+/* ---------- hero band */
+header { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title medal" "acts medal";
+  align-items: end; gap: 14px 24px; border-bottom: 0; padding: clamp(56px, 9vw, 120px) 0 22px; min-height: clamp(230px, 30vw, 330px) }
+header > div:not(.points):not(.actions):not(.hero) { grid-area: title }
+header .points { grid-area: medal }
+header .actions { grid-area: acts }
+.hero { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, var(--band-top), var(--band-bot)) }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.hero .m1 { fill: var(--mtn1) } .hero .m2 { fill: var(--mtn2) } .hero .m3 { fill: var(--mtn3) } .hero .sn { fill: var(--snow); opacity: .8 }
+.hero .ab { mix-blend-mode: screen; opacity: .55 }
+:root[data-theme="light"] .hero .ab { mix-blend-mode: multiply; opacity: .35 }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero .ab { mix-blend-mode: multiply; opacity: .35 } }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(180deg, transparent, var(--ground)) }
+@media (prefers-reduced-motion: no-preference) { .hero .ab { animation: drift 18s ease-in-out infinite alternate } .hero .ab.b { animation-duration: 26s } }
+@keyframes drift { from { transform: translateX(-2%) } to { transform: translateX(3%) } }
+
+h1 { font-family: "Uncial Antiqua", "Palatino Linotype", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5.2vw, 3.3rem); line-height: 1.05; letter-spacing: 0;
+  color: var(--ink); text-shadow: 0 2px 18px color-mix(in srgb, var(--ground) 80%, transparent); max-width: 16ch }
+.sub { margin-top: 8px; font-size: .95rem; color: var(--muted) }
+.sub b { font-family: var(--mono); color: var(--star) }
+
+/* ember medallion */
+.points { flex-direction: column; align-items: center; gap: 6px; text-align: center; max-width: 13em; font-family: var(--body); font-size: .8rem; color: var(--muted); line-height: 1.3 }
+.points .big { flex: none; aspect-ratio: 1; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: 2.6rem; color: var(--star);
+  background: radial-gradient(circle at 50% 38%, var(--star-soft), var(--sheet) 70%); border: 2px solid var(--star);
+  box-shadow: 0 0 0 5px var(--ground), 0 0 0 6px color-mix(in srgb, var(--star) 45%, transparent), 0 8px 30px color-mix(in srgb, var(--star) 30%, transparent) }
+.points.over .big { color: var(--blood); border-color: var(--blood) }
+
+/* pill toolbar */
+.actions { gap: 8px }
+.btn { border-radius: 999px; padding: 9px 16px; min-height: 40px; font-family: var(--display); font-weight: 600; font-size: .98rem; letter-spacing: .03em;
+  background: color-mix(in srgb, var(--sheet) 82%, transparent); border: 1px solid var(--edge1); backdrop-filter: blur(6px) }
+.btn:hover { border-color: var(--frost); color: var(--frost) }
+.btn.primary { background: var(--frost); border-color: var(--frost); color: var(--ground) }
+.btn.primary:hover { color: var(--ground); filter: brightness(1.08) }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, .node:focus-visible { outline: 2px solid var(--star); outline-offset: 2px }
+
+/* ---------- stone tablets */
+.panel, .card, .gm-box, .tv-box {
+  border: 1px solid transparent; border-radius: 0;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box, linear-gradient(155deg, var(--edge1), var(--edge2) 60%, var(--edge1)) border-box;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)) }
+.panel { padding: 16px 18px; gap: 14px; box-shadow: none }
+.ph { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: .06em; color: var(--frost); display: flex; align-items: center; gap: 8px }
+.ph::before { content: "ᛟ"; font-family: var(--rune); font-size: 1.05rem; color: var(--star); letter-spacing: 0 }
+#hAttr::before { content: "ᚢ" } #hInv::before { content: "ᚷ" } #hFac::before { content: "ᛞ" } #hNotes::before { content: "ᚨ" }
+#hChoice::before { content: "ᛉ" } #hAct::before { content: "ᛊ" } #hGear::before { content: "ᛏ" }
+.label { font-family: var(--display); font-weight: 600; font-size: .86rem; letter-spacing: .05em; color: var(--muted) }
+.frow { border-top-color: var(--rule); padding: 9px 0 }
+.frow select, .frow input[type=text] { min-height: 36px }
+.lvl output { font-family: var(--display); font-size: 2.2rem; color: var(--star) }
+#level, .lvl input[type=range] { accent-color: var(--star) }
+.choice { border-radius: 0; border-color: var(--rule); background: color-mix(in srgb, var(--ground) 60%, var(--sheet)) }
+.choice h4, .gm-det h3, .detail h3, .tip h4, .gm-det h4 { font-family: var(--display); font-weight: 700; letter-spacing: .02em }
+.attr { grid-template-columns: 5.8em 1fr auto }
+.attr .bar { height: 10px; border-radius: 0; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); background: var(--rule) }
+.alloc div { border-radius: 0; min-height: 40px }
+.alloc button { font-size: 1.2rem; min-width: 32px; min-height: 32px }
+.effects .pos { color: var(--frost) }
+.owned span { border-radius: 0; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); padding: 2px 10px; background: var(--star-soft); color: var(--star) }
+.tag, .cls-tag { border-radius: 0 }
+#notes, textarea.copybox, .field select, .gm-filter input, .gm-filter select, .slot input[type=search], .gopen input[type=search] { border-radius: 0; font-size: 16px }
+.facs label { min-height: 32px }
+
+/* ---------- skill groups: rune-marked */
+.groups { gap: 30px; margin-top: 6px }
+.group-head { border-bottom: 0; padding-bottom: 10px; align-items: center; gap: 14px; justify-content: flex-start }
+.group-head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; margin: 0 }
+.group-head h2::before { font-family: var(--rune); font-size: 1.4em; color: var(--star); line-height: 1 }
+#main > section:nth-of-type(1) .group-head h2::before { content: "ᚦ" }
+#main > section:nth-of-type(2) .group-head h2::before { content: "ᛗ" }
+#main > section:nth-of-type(3) .group-head h2::before { content: "ᛋ" }
+#main > section:nth-of-type(4) .group-head h2::before { content: "ᛞ" }
+#main > section:nth-of-type(5) .group-head h2::before { content: "ᚹ" }
+.group-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--edge1), transparent); order: 1 }
+.group-head .spent { order: 2; font-size: .82rem }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px }
+.card { padding: 14px 16px 12px; gap: 10px; --cut: 14px }
+.card-head h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: .03em; text-transform: uppercase }
+.skill-lvl input { border-radius: 0; font-size: 16px; min-height: 32px }
+.card-foot { border-top: 1px solid var(--rule); padding-top: 9px }
+.open { font-family: var(--display); font-weight: 600; font-size: .95rem; letter-spacing: .04em; color: var(--frost); padding: 6px 0; min-height: 32px }
+.card:hover .open, .open:hover { color: var(--star) }
+@media (prefers-reduced-motion: no-preference) { .card { transition: transform .18s, filter .18s } .card:hover { transform: translateY(-2px); filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--frost) 18%, transparent)) } }
+
+/* ---------- trees: aurora sky */
+.chart, .tv .chart { background:
+  radial-gradient(120% 60% at 20% 0%, color-mix(in srgb, var(--aur1) 22%, transparent), transparent 60%),
+  radial-gradient(90% 50% at 85% 10%, color-mix(in srgb, var(--aur3) 18%, transparent), transparent 60%),
+  linear-gradient(180deg, #071820, #050c11) }
+.chart { --sky: #061017; --sky-ink: #d5e7e3; --sky-line: #2c4d57 }
+.node.on circle.dot { filter: drop-shadow(0 0 6px var(--star)) }
+.node.can circle.dot { stroke: #5eead4 }
+.chart .edge.lit { filter: drop-shadow(0 0 3px var(--star)) }
+.tv-head h2 { font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 1.5rem }
+.tv-box, .gm-box { --cut: 18px }
+.gm-head h2 { font-family: var(--display); font-size: 1.2rem; letter-spacing: .06em }
+.gm-list button[aria-selected="true"] { border-left-color: var(--star) }
+.gm-tabs button { border-radius: 999px }
+.tip { border-radius: 0; border-color: var(--star) }
+.toast { border-radius: 999px; background: var(--star); color: #1a0d05; font-family: var(--display); font-weight: 600 }
+
+@media (max-width: 600px) {
+  header { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "medal" "acts"; padding-top: 44px }
+  .points { flex-direction: row; text-align: left; max-width: none; gap: 12px }
+  .points .big { width: 72px; height: 72px; font-size: 2rem }
+  .actions .btn { flex: 1 1 calc(50% - 8px) }
+}
+</style>
 
 <div class="wrap">
   <header>
@@ -279,6 +432,25 @@ textarea.copybox { width: 100%; min-height: 160px; font-family: var(--mono); fon
       <button class="btn" id="btnText">Copy as text</button>
       <button class="btn" id="btnReset">Reset</button>
     </div>
+  <div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="au1" x1="0" x2="1"><stop offset="0" style="stop-color:var(--aur1);stop-opacity:0"/><stop offset=".35" style="stop-color:var(--aur1)"/><stop offset=".7" style="stop-color:var(--aur2)"/><stop offset="1" style="stop-color:var(--aur2);stop-opacity:0"/></linearGradient>
+      <linearGradient id="au2" x1="0" x2="1"><stop offset="0" style="stop-color:var(--aur3);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--aur3)"/><stop offset="1" style="stop-color:var(--aur1);stop-opacity:0"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="curtain"><rect width="1440" height="330" fill="url(#fade)"/></mask>
+      <filter id="soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <g mask="url(#curtain)">
+      <path class="ab" filter="url(#soft)" fill="url(#au1)" d="M-60 120 C 220 30, 420 170, 700 80 S 1180 20, 1500 110 L 1500 170 C 1180 90, 960 220, 700 150 S 220 120, -60 190 Z"/>
+      <path class="ab b" filter="url(#soft)" fill="url(#au2)" d="M-60 60 C 300 120, 560 0, 860 60 S 1300 130, 1500 40 L 1500 90 C 1260 170, 1060 80, 860 110 S 300 170, -60 120 Z"/>
+    </g>
+    <path class="m1" d="M0 250 L120 170 L190 205 L300 120 L410 200 L500 160 L620 230 L760 140 L880 210 L1000 150 L1120 215 L1250 135 L1360 190 L1440 160 L1440 330 L0 330 Z"/>
+    <path class="sn" d="M300 120 L272 140 L290 137 L300 146 L312 136 L330 141 Z M760 140 L734 159 L752 156 L762 165 L772 155 L788 160 Z M1250 135 L1226 152 L1242 150 L1252 158 L1262 149 L1276 153 Z"/>
+    <path class="m2" d="M0 280 L90 230 L200 262 L330 205 L460 258 L560 225 L700 270 L840 215 L980 262 L1110 228 L1240 268 L1340 236 L1440 255 L1440 330 L0 330 Z"/>
+    <path class="m3" d="M0 312 L160 286 L320 304 L520 282 L720 306 L920 284 L1120 304 L1300 288 L1440 300 L1440 330 L0 330 Z"/>
+  </svg>
+</div>
   </header>
 
   <div class="board">
@@ -358,7 +530,7 @@ textarea.copybox { width: 100%; min-height: 160px; font-family: var(--mono); fon
       <table class="mods" id="mods"></table>
     </details>
     <p id="footData"></p>
-    <p>Perk points follow your Skill Uncapper table; skill caps follow Experience (cap = base + multiplier × level). Totals on the left count only effects that always apply; anything with a condition is listed under "not counted".</p>
+    <p>Levelling is vanilla: each level gives 1 perk point and +10 to Health, Magicka or Stamina (+5 carry weight with Stamina); skills cap at 100. Totals on the left count only effects that always apply; anything with a condition is listed under "not counted".</p>
   </footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
