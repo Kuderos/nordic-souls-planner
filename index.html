@@ -265,7 +265,7 @@ textarea.copybox { width: 100%; min-height: 160px; font-family: var(--mono); fon
 @media (prefers-reduced-motion: no-preference) { .card, .node circle.dot { transition: border-color .15s, fill .15s, stroke .15s } }
 </style>
 <!-- Theme for the stock Nordic Souls planner (build.js adds it when PLANNER_THEME points here). The KUD page does not use it.
-     The CSS goes after the template's own <style>; the part after HERO goes at the end of <header>. -->
+     The CSS goes after the template's own <style>; the part after HERO goes at the end of <header>, the part after FOOT at the end of <footer>. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap">
 <style>
 /* VOICE  a saga sheet carved at night: atmospheric frame, crisp readable working surface
@@ -319,7 +319,6 @@ header .actions { grid-area: acts }
   background: linear-gradient(180deg, transparent 20vw, rgba(9, 16, 24, .55) 30vw, #172029 46vw) no-repeat,
     var(--banner) center -7.9vw / 100vw auto no-repeat, #172029 }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 56px; background: linear-gradient(180deg, transparent, var(--ground)) }
-.hero .credit { position: absolute; top: 8px; right: 12px; font: 500 .7rem/1 var(--body); letter-spacing: .04em; color: #e6eef0; opacity: .55 }
 
 /* text that sits on the banner stays light in both themes */
 header h1, header .sub, header .points { color: #eef4f4; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 18px rgba(0, 0, 0, .5) }
@@ -413,8 +412,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 @media (max-width: 600px) {
   header { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "medal" "acts"; padding-top: calc(26vw + 10px) }
-  .hero .credit { display: none }
-  .points { flex-direction: row; text-align: left; max-width: none; gap: 12px }
+    .points { flex-direction: row; text-align: left; max-width: none; gap: 12px }
   .points .big { width: 72px; height: 72px; font-size: 2rem }
   .actions .btn { flex: 1 1 calc(50% - 8px) }
 }
@@ -433,7 +431,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
       <button class="btn" id="btnText">Copy as text</button>
       <button class="btn" id="btnReset">Reset</button>
     </div>
-  <div class="hero" aria-hidden="true"><span class="credit">Banner: Nordic Souls</span></div>
+  <div class="hero" aria-hidden="true"></div>
   </header>
 
   <div class="board">
@@ -514,6 +512,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
     </details>
     <p id="footData"></p>
     <p>Levelling is vanilla: each level gives 1 perk point and +10 to Health, Magicka or Stamina (+5 carry weight with Stamina); skills cap at 100. Totals on the left count only effects that always apply; anything with a condition is listed under "not counted".</p>
+    <p class="credit">Banner art by <b>Geborgen</b> and the <b>Nordic Souls</b> team. This is a fan-made planner, not an official Nordic Souls tool.</p>
   </footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
