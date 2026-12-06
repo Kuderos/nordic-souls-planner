@@ -455,6 +455,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
           <label class="frow" for="cname"><span class="label">Name</span><input type="text" id="cname" maxlength="40" placeholder="Unnamed" autocomplete="off" spellcheck="false"></label>
           <div id="pickRows"></div>
           <label class="frow" for="shrine"><span class="label">Shrine blessing</span><select id="shrine"></select></label>
+          <div id="beastRow"></div>
           <label class="frow check" for="form" id="formField" hidden><span class="label">Show stats</span><span><input type="checkbox" id="form"> <small>in beast form</small></span></label>
           <label class="frow" for="stage" id="stageField" hidden><span class="label">Vampire stage</span><select id="stage"><option value="1">1 · sated</option><option value="2">2 · hungry</option><option value="3">3 · famished</option><option value="4">4 · blood starved</option></select></label>
           <label class="frow" for="oghma"><span class="label">Oghma Infinium</span><select id="oghma"></select></label>
@@ -670,8 +671,12 @@ const D = {"meta":{"generated":"2026-12-04T22:34:59.537Z","plugins":1211,"source
   };
   const PICKS = [['race', 'Race'], ['cls', 'Class'], ['trait', 'Trait'], ['stone', 'Standing stone'], ['stone2', 'Second stone'], ['dev', 'Devotion'], ['beast', 'Beast form']];
   function renderPicks() {
-    $('pickRows').innerHTML = PICKS.filter(([k]) => !CH[k].show || CH[k].show()).map(([k, lab]) => { const c = CH[k], x = c.list()[c.get()];
-      return '<div class="gslot"><button type="button" class="gbtn" data-pick="' + k + '"><span class="label">' + esc(lab) + '</span><span class="val">' + (x ? esc(x.name) : '<em>' + esc(c.none || 'none') + '</em>') + '</span><span class="chev" aria-hidden="true">›</span></button></div>'; }).join('');
+    // beast form sits below the shrine blessing so devotion and blessing stay together
+    const row = ([k, lab]) => { const c = CH[k], x = c.list()[c.get()];
+      return '<div class="gslot"><button type="button" class="gbtn" data-pick="' + k + '"><span class="label">' + esc(lab) + '</span><span class="val">' + (x ? esc(x.name) : '<em>' + esc(c.none || 'none') + '</em>') + '</span><span class="chev" aria-hidden="true">›</span></button></div>'; };
+    const shown = PICKS.filter(([k]) => !CH[k].show || CH[k].show());
+    $('pickRows').innerHTML = shown.filter(([k]) => k !== 'beast').map(row).join('');
+    $('beastRow').innerHTML = shown.filter(([k]) => k === 'beast').map(row).join('');
   }
   const cp = { k: null, sel: -1 };
   function choiceDetail(k, i) {
@@ -712,7 +717,7 @@ const D = {"meta":{"generated":"2026-12-04T22:34:59.537Z","plugins":1211,"source
   $('cm').addEventListener('click', e => { if (e.target === $('cm')) closeChoice(); });
   $('cmChoose').addEventListener('click', () => { const k = cp.k; const old = mainSkills.map(s => minLv(s)); CH[k].set(cp.sel);
     mainSkills.forEach((s, i) => { const nw = minLv(s); st.lv[s.id] = st.lv[s.id] === old[i] ? nw : Math.max(st.lv[s.id], nw); }); closeChoice(); changed(); });
-  $('pickRows').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) openChoice(b.dataset.pick); });
+  for (const id of ['pickRows', 'beastRow']) $(id).addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) openChoice(b.dataset.pick); });
 
   const blurb = x => x ? '<b>' + esc(x.name) + '</b>' + (x.desc ? '<span>' + esc(x.desc) + '</span>' : '') : '';
   function renderSide() {
